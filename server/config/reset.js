@@ -1,9 +1,9 @@
-import { pool } from './database.js'
-import './dotenv.js'
-import giftData from '../data/gifts.js'
+import "./dotenv.js";
+import { pool } from "./database.js";
+import giftData from "../data/gifts.js";
 
 const createGiftsTable = async () => {
-    const createTableQuery = `
+  const createTableQuery = `
         DROP TABLE IF EXISTS gifts;
 
         CREATE TABLE IF NOT EXISTS gifts (
@@ -16,43 +16,43 @@ const createGiftsTable = async () => {
             submittedBy VARCHAR(255) NOT NULL,
             submittedOn TIMESTAMP NOT NULL
         )
-    `
+    `;
 
-    try {
-        const res = await pool.query(createTableQuery)
-        console.log('🎉 gifts table created successfully')
-    } catch (err) {
-        console.error('⚠️ error creating gifts table', err)
-    }
-}
+  try {
+    const res = await pool.query(createTableQuery);
+    console.log("🎉 gifts table created successfully");
+  } catch (err) {
+    console.error("⚠️ error creating gifts table", err);
+  }
+};
 
 const seedGiftsTable = async () => {
-    await createGiftsTable()
+  await createGiftsTable();
 
-    giftData.forEach((gift) => {
-        const insertQuery = {
-            text: 'INSERT INTO gifts (name, pricePoint, audience, image, description, submittedBy, submittedOn) VALUES ($1, $2, $3, $4, $5, $6, $7)'
-        }
+  giftData.forEach((gift) => {
+    const insertQuery = {
+      text: "INSERT INTO gifts (name, pricePoint, audience, image, description, submittedBy, submittedOn) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+    };
 
-        const values = [
-            gift.name,
-            gift.pricePoint,
-            gift.audience,
-            gift.image,
-            gift.description,
-            gift.submittedBy,
-            gift.submittedOn
-        ]
+    const values = [
+      gift.name,
+      gift.pricePoint,
+      gift.audience,
+      gift.image,
+      gift.description,
+      gift.submittedBy,
+      gift.submittedOn,
+    ];
 
-        pool.query(insertQuery, values, (err, res) => {
-            if (err) {
-                console.error('⚠️ error inserting gift', err)
-                return
-            }
+    pool.query(insertQuery, values, (err, res) => {
+      if (err) {
+        console.error("⚠️ error inserting gift", err);
+        return;
+      }
 
-            console.log(`✅ ${gift.name} added successfully`)
-        })
-    })
-}
+      console.log(`✅ ${gift.name} added successfully`);
+    });
+  });
+};
 
-seedGiftsTable()
+seedGiftsTable();

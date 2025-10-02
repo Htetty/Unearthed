@@ -1,17 +1,9 @@
-import express from 'express'
-import path from 'path'
-import { fileURLToPath } from 'url'
-import GiftsController from '../controllers/gifts.js'
+import express from "express";
+import GiftsController from "../controllers/gifts.js";
+const router = express.Router();
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+router.get("/", GiftsController.getGifts);
 
-const router = express.Router()
+router.get("/:giftId", GiftsController.getGiftById);
 
-router.get('/', GiftsController.getGifts)
-
-router.get('/:giftId', (req, res) => {
-    res.status(200).sendFile(path.resolve(__dirname, '../public/gift.html'))
-})
-
-export default router
+export default router;
